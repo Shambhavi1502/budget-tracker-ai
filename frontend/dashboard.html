@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Tracker AI - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💰 Budget Tracker AI</h1>
+            <nav>
+                <a href="dashboard.html" class="active">Dashboard</a>
+                <a href="index.html">Add Transaction</a>
+                <div class="user-section">
+                    <span id="userName" class="user-name">Welcome!</span>
+                    <button class="logout-btn" onclick="logout()">Logout</button>
+                </div>
+            </nav>
+        </header>
+
+        <main>
+            <section class="dashboard-section">
+                <div class="dashboard-greeting">
+                    <h2 id="greeting">👋 Welcome!</h2>
+                    <p id="greetingMessage">Let's review your financial progress.</p>
+                </div>
+
+                <h2>Your Financial Dashboard</h2>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Expenses</h3>
+                        <p class="stat-value" id="totalExpenses">$0.00</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Income</h3>
+                        <p class="stat-value income" id="totalIncome">$0.00</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Transactions</h3>
+                        <p class="stat-value" id="transactionCount">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Net Balance</h3>
+                        <p class="stat-value" id="netBalance">$0.00</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Financial Health</h3>
+                        <p class="stat-value" id="healthScore">--</p>
+                        <div id="healthScoreBar" class="health-score-bar"></div>
+                    </div>
+                </div>
+
+                <div class="charts-section">
+                    <div class="chart-container">
+                        <h3>Spending by Category</h3>
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+
+                    <div class="chart-container">
+                        <h3>Income vs Expenses</h3>
+                        <canvas id="incomeExpenseChart"></canvas>
+                    </div>
+                </div>
+
+                <section class="insights-section">
+                    <h3>📊 Spending Insights</h3>
+                    <div id="insightsList" class="insights-list">
+                        <p>No insights yet. Add transactions to see analysis.</p>
+                    </div>
+                </section>
+
+                <section class="recommendations-section">
+                    <h3>💡 Recommendations</h3>
+                    <div id="recommendationsList" class="recommendations-list">
+                        <p>Recommendations will appear here based on your spending patterns.</p>
+                    </div>
+                </section>
+
+                <section class="predictions-section">
+                    <h3>🔮 Budget Predictions</h3>
+                    <div id="predictionCard" class="prediction-card">
+                        <p>Loading prediction...</p>
+                    </div>
+                </section>
+
+                <section class="enhancements-section">
+                    <h3>🚀 Budget Enhancements</h3>
+                    <div id="enhancementsList" class="enhancements-list">
+                        <p>Enhancement suggestions will appear here.</p>
+                    </div>
+                </section>
+
+                <section class="advanced-recommendations-section">
+                    <h3>✨ AI-Powered Insights</h3>
+                    <div id="advancedRecommendationsList" class="advanced-recommendations-list">
+                        <p>Advanced insights will appear here as you add more transactions.</p>
+                    </div>
+                </section>
+
+                <section class="patterns-section">
+                    <h3>🔄 Spending Patterns</h3>
+                    <div id="patternsList" class="patterns-list">
+                        <p>Recurring spending patterns will appear here.</p>
+                    </div>
+                </section>
+
+                <section class="cost-comparison-section">
+                    <h3>📊 Budget vs Reality</h3>
+                    <div id="costComparisonList" class="cost-comparison-list">
+                        <p>Budget comparison will appear here.</p>
+                    </div>
+                </section>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 Budget Tracker AI. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="scripts.js"></script>
+    <script>
+        // Load dashboard data on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            loadDashboard();
+        });
+    </script>
+</body>
+</html>
